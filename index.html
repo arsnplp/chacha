@@ -689,10 +689,10 @@
 
 
     /* cartes */
-    .co__rail{max-width:1280px; margin:clamp(56px,6vw,86px) auto 0; padding:0 24px 40px; display:grid; grid-template-columns:repeat(5,1fr); gap:clamp(16px,1.8vw,26px); list-style:none}
+    .co__rail{max-width:1180px; margin:clamp(56px,6vw,86px) auto 0; padding:0 24px 40px; display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(56px,5vw,80px) clamp(22px,3vw,44px); list-style:none}
     .co__card{position:relative; opacity:0; transform:translateY(60px); transition:opacity 1s ease, transform 1.2s cubic-bezier(.2,.8,.2,1); transition-delay:calc(var(--k)*120ms + .5s)}
     .co.is-in .co__card{opacity:1; transform:translateY(var(--off,0))}
-    .co__card:nth-child(even){--off:44px}
+    .co__card:nth-child(3n+2){--off:56px}
     .co__frame{position:relative; aspect-ratio:3/4.2; border-radius:999px 999px 14px 14px; overflow:hidden; background:linear-gradient(160deg,#f3efeb,#ebe5df); transition:transform .7s cubic-bezier(.2,.8,.2,1), box-shadow .7s ease}
     .co__frame::before{content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%); transform:translateX(-100%); animation:co-shine 3.6s ease-in-out infinite; animation-delay:calc(var(--k)*.4s)}
     .co__frame img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
@@ -732,7 +732,7 @@
       .co__rail{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 24px; gap:18px; padding-bottom:20px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
       .co__rail::-webkit-scrollbar{display:none}
       .co__card{flex:0 0 min(300px,72vw); scroll-snap-align:start}
-      .co__card:nth-child(even){--off:0px}
+      .co__card:nth-child(3n+2){--off:0px}
       .co__dots{display:flex; justify-content:center; gap:8px; margin-top:6px}
       .co__dots i{width:7px; height:7px; border-radius:99px; background:rgba(35,36,30,.2); transition:width .4s ease, background .4s ease}
       .co__dots i.on{width:26px; background:var(--sage)}
@@ -1877,84 +1877,98 @@
       <p class="co__kicker" data-up>Nos coachs</p>
       <h2 class="co__title" id="co-title"><span data-split>Des coachs qui</span><em data-split>vous connaissent.</em></h2>
     </div>
-    <p class="co__lead" data-up>Chez Chacha, on ne vous lâche pas dans un cours. Cinq coachs certifiées, passionnées, qui retiennent votre prénom, corrigent chaque posture et adaptent chaque séance à votre corps.</p>
+    <p class="co__lead" data-up>Chez Chacha, on ne vous lâche pas dans un cours. Six coachs passionnés, qui retiennent votre prénom, corrigent chaque posture et adaptent chaque séance à votre corps.</p>
   </div>
   <ul class="co__rail">
     <li class="co__card" style="--k:0">
       <div class="co__frame" data-photo>
-        <img src="image/coachs/coach-1.jpg" alt="Camille, coach chez Chacha" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.style.display='none'">
-        <div class="co__ph" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="8"/><path d="M9 42c1.8-8.4 8-13 15-13s13.2 4.6 15 13"/></svg><small>Photo coach 1</small></div>
-        <span class="co__spec">Fondatrice</span>
-      </div>
-      <div class="co__line" aria-hidden="true"></div>
-      <div class="co__body">
-        <h3 class="co__name">Camille</h3>
-        <span class="co__role">Fondatrice · Reformer</span>
-        <p class="co__desc">Fondatrice du studio, elle a imaginé Chacha comme un cocon. Exigeante sur la technique, douce dans la façon de corriger.</p>
-        <ul class="co__tags"><li>Certifiée Reformer</li><li>Posture</li></ul>
-      </div>
-    </li>
-    <li class="co__card" style="--k:1">
-      <div class="co__frame" data-photo>
-        <img src="image/coachs/coach-2.jpg" alt="Inès, coach chez Chacha" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.style.display='none'">
-        <div class="co__ph" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="8"/><path d="M9 42c1.8-8.4 8-13 15-13s13.2 4.6 15 13"/></svg><small>Photo coach 2</small></div>
-        <span class="co__spec">Reformer</span>
-      </div>
-      <div class="co__line" aria-hidden="true"></div>
-      <div class="co__body">
-        <h3 class="co__name">Inès</h3>
-        <span class="co__role">Reformer · Intensité</span>
-        <p class="co__desc">Des cours rythmés et précis pour celles qui aiment sentir le travail. Elle sait pousser sans jamais forcer.</p>
-        <ul class="co__tags"><li>Certifiée Reformer</li><li>Renfo</li></ul>
-      </div>
-    </li>
-    <li class="co__card" style="--k:2">
-      <div class="co__frame" data-photo>
-        <img src="image/coachs/coach-3.jpg" alt="Léa, coach chez Chacha" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.style.display='none'">
-        <div class="co__ph" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="8"/><path d="M9 42c1.8-8.4 8-13 15-13s13.2 4.6 15 13"/></svg><small>Photo coach 3</small></div>
-        <span class="co__spec">Hot Pilates</span>
-      </div>
-      <div class="co__line" aria-hidden="true"></div>
-      <div class="co__body">
-        <h3 class="co__name">Léa</h3>
-        <span class="co__role">Hot Pilates</span>
-        <p class="co__desc">Elle anime le Hot Pilates : dans la chaleur du studio, elle vous apprend à trouver votre centre et à respirer juste à chaque mouvement.</p>
-        <ul class="co__tags"><li>Hot Pilates</li><li>Respiration</li></ul>
-      </div>
-    </li>
-    <li class="co__card" style="--k:3">
-      <div class="co__frame" data-photo>
-        <img src="image/coachs/coach-4.jpg" alt="Sarah, coach chez Chacha" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.style.display='none'">
-        <div class="co__ph" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="8"/><path d="M9 42c1.8-8.4 8-13 15-13s13.2 4.6 15 13"/></svg><small>Photo coach 4</small></div>
-        <span class="co__spec">Pré & post natal</span>
-      </div>
-      <div class="co__line" aria-hidden="true"></div>
-      <div class="co__body">
-        <h3 class="co__name">Sarah</h3>
-        <span class="co__role">Pré & post natal</span>
-        <p class="co__desc">Elle accompagne les futures et jeunes mamans avec patience, pour reprendre confiance en son corps en douceur.</p>
-        <ul class="co__tags"><li>Prénatal</li><li>Périnée</li></ul>
-      </div>
-    </li>
-    <li class="co__card" style="--k:4">
-      <div class="co__frame" data-photo>
-        <img src="image/coachs/coach-5.jpg" alt="Manon, coach chez Chacha" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.style.display='none'">
-        <div class="co__ph" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="8"/><path d="M9 42c1.8-8.4 8-13 15-13s13.2 4.6 15 13"/></svg><small>Photo coach 5</small></div>
+        <img src="image/coachs/anouk.jpg" alt="Anouk, coach Yoga Vinyasa chez Chacha" loading="lazy" width="840" height="1176" onload="this.parentNode.classList.add('has-img')" onerror="this.style.display='none'">
+        <div class="co__ph" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="8"/><path d="M9 42c1.8-8.4 8-13 15-13s13.2 4.6 15 13"/></svg><small>Photo</small></div>
         <span class="co__spec">Yoga</span>
       </div>
       <div class="co__line" aria-hidden="true"></div>
       <div class="co__body">
-        <h3 class="co__name">Manon</h3>
-        <span class="co__role">Yoga · Mobilité</span>
-        <p class="co__desc">Des séances lentes et fluides pour délier le corps, relâcher les tensions et repartir l'esprit léger.</p>
-        <ul class="co__tags"><li>Yoga</li><li>Stretching</li></ul>
+        <h3 class="co__name">Anouk</h3>
+        <span class="co__role">Yoga Vinyasa</span>
+        <p class="co__desc">Des enchaînements fluides, calés sur la respiration. Un cours pour bouger en conscience, gagner en souplesse et ressortir l'esprit léger.</p>
+        <ul class="co__tags"><li>Vinyasa</li><li>Respiration</li></ul>
+      </div>
+    </li>
+    <li class="co__card" style="--k:1">
+      <div class="co__frame" data-photo>
+        <img src="image/coachs/chloe.jpg" alt="Chloé, coach Hot Pilates · Reformer chez Chacha" loading="lazy" width="840" height="1176" onload="this.parentNode.classList.add('has-img')" onerror="this.style.display='none'">
+        <div class="co__ph" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="8"/><path d="M9 42c1.8-8.4 8-13 15-13s13.2 4.6 15 13"/></svg><small>Photo</small></div>
+        <span class="co__spec">Hot Pilates</span>
+      </div>
+      <div class="co__line" aria-hidden="true"></div>
+      <div class="co__body">
+        <h3 class="co__name">Chloé</h3>
+        <span class="co__role">Hot Pilates · Reformer</span>
+        <p class="co__desc">Entre la chaleur du Hot Pilates et la précision du Reformer, elle vous fait travailler en profondeur, avec le sourire.</p>
+        <ul class="co__tags"><li>Hot Pilates</li><li>Reformer</li></ul>
+      </div>
+    </li>
+    <li class="co__card" style="--k:2">
+      <div class="co__frame" data-photo>
+        <img src="image/coachs/noe.jpg" alt="Noé, coach Reformer chez Chacha" loading="lazy" width="840" height="1176" onload="this.parentNode.classList.add('has-img')" onerror="this.style.display='none'">
+        <div class="co__ph" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="8"/><path d="M9 42c1.8-8.4 8-13 15-13s13.2 4.6 15 13"/></svg><small>Photo</small></div>
+        <span class="co__spec">Reformer</span>
+      </div>
+      <div class="co__line" aria-hidden="true"></div>
+      <div class="co__body">
+        <h3 class="co__name">Noé</h3>
+        <span class="co__role">Reformer</span>
+        <p class="co__desc">Des séances Reformer précises et rythmées. Il corrige chaque placement pour que chaque mouvement compte.</p>
+        <ul class="co__tags"><li>Reformer</li><li>Renfo</li></ul>
+      </div>
+    </li>
+    <li class="co__card" style="--k:3">
+      <div class="co__frame" data-photo>
+        <img src="image/coachs/victoire.jpg" alt="Victoire, coach Hot Pilates · Reformer chez Chacha" loading="lazy" width="840" height="1176" onload="this.parentNode.classList.add('has-img')" onerror="this.style.display='none'">
+        <div class="co__ph" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="8"/><path d="M9 42c1.8-8.4 8-13 15-13s13.2 4.6 15 13"/></svg><small>Photo</small></div>
+        <span class="co__spec">Hot Pilates</span>
+      </div>
+      <div class="co__line" aria-hidden="true"></div>
+      <div class="co__body">
+        <h3 class="co__name">Victoire</h3>
+        <span class="co__role">Hot Pilates · Reformer</span>
+        <p class="co__desc">Du gainage en salle chauffée au travail sur Reformer, elle adapte chaque exercice à votre niveau pour progresser en douceur.</p>
+        <ul class="co__tags"><li>Hot Pilates</li><li>Reformer</li></ul>
+      </div>
+    </li>
+    <li class="co__card" style="--k:4">
+      <div class="co__frame" data-photo>
+        <img src="image/coachs/jordan.jpg" alt="Jordan, coach Reformer chez Chacha" loading="lazy" width="840" height="1176" onload="this.parentNode.classList.add('has-img')" onerror="this.style.display='none'">
+        <div class="co__ph" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="8"/><path d="M9 42c1.8-8.4 8-13 15-13s13.2 4.6 15 13"/></svg><small>Photo</small></div>
+        <span class="co__spec">Reformer</span>
+      </div>
+      <div class="co__line" aria-hidden="true"></div>
+      <div class="co__body">
+        <h3 class="co__name">Jordan</h3>
+        <span class="co__role">Reformer</span>
+        <p class="co__desc">Énergie et bonne humeur garanties. Ses cours Reformer font travailler tout le corps, du gainage aux étirements.</p>
+        <ul class="co__tags"><li>Reformer</li><li>Gainage</li></ul>
+      </div>
+    </li>
+    <li class="co__card" style="--k:5">
+      <div class="co__frame" data-photo>
+        <img src="image/coachs/lou.jpg" alt="Lou, coach Reformer chez Chacha" loading="lazy" width="840" height="1176" onload="this.parentNode.classList.add('has-img')" onerror="this.style.display='none'">
+        <div class="co__ph" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="8"/><path d="M9 42c1.8-8.4 8-13 15-13s13.2 4.6 15 13"/></svg><small>Photo</small></div>
+        <span class="co__spec">Reformer</span>
+      </div>
+      <div class="co__line" aria-hidden="true"></div>
+      <div class="co__body">
+        <h3 class="co__name">Lou</h3>
+        <span class="co__role">Reformer</span>
+        <p class="co__desc">Des cours Reformer dynamiques et bien construits. Elle vous pousse à vous dépasser, toujours avec bienveillance.</p>
+        <ul class="co__tags"><li>Reformer</li><li>Tonicité</li></ul>
       </div>
     </li>
   </ul>
-  <div class="co__dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="co__dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="co__quote" data-up>
     <p>« Ici, personne n'est un numéro. On vous voit, on vous guide, on vous fait progresser. »</p>
-    <a href="#contact">Réserver avec une coach</a>
+    <a href="#planning">Réserver un cours</a>
   </div>
 </section>
 
