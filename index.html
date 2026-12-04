@@ -689,10 +689,12 @@
 
 
     /* cartes */
-    .co__rail{max-width:1180px; margin:clamp(56px,6vw,86px) auto 0; padding:0 24px 40px; display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(56px,5vw,80px) clamp(22px,3vw,44px); list-style:none}
+    .co__rail{max-width:1180px; margin:clamp(56px,6vw,86px) auto 0; padding:0 24px 40px; display:grid; grid-template-columns:repeat(8,1fr); gap:clamp(56px,5vw,80px) clamp(18px,2.4vw,32px); list-style:none}
+    .co__card{grid-column:span 2}
+    .co__card:nth-child(5){grid-column:2 / span 2}
     .co__card{position:relative; opacity:0; transform:translateY(60px); transition:opacity 1s ease, transform 1.2s cubic-bezier(.2,.8,.2,1); transition-delay:calc(var(--k)*120ms + .5s)}
     .co.is-in .co__card{opacity:1; transform:translateY(var(--off,0))}
-    .co__card:nth-child(3n+2){--off:56px}
+    .co__card:nth-child(even){--off:56px}
     .co__frame{position:relative; aspect-ratio:3/4.2; border-radius:999px 999px 14px 14px; overflow:hidden; background:linear-gradient(160deg,#f3efeb,#ebe5df); transition:transform .7s cubic-bezier(.2,.8,.2,1), box-shadow .7s ease}
     .co__frame::before{content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%); transform:translateX(-100%); animation:co-shine 3.6s ease-in-out infinite; animation-delay:calc(var(--k)*.4s)}
     .co__frame img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
@@ -732,7 +734,7 @@
       .co__rail{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 24px; gap:18px; padding-bottom:20px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
       .co__rail::-webkit-scrollbar{display:none}
       .co__card{flex:0 0 min(300px,72vw); scroll-snap-align:start}
-      .co__card:nth-child(3n+2){--off:0px}
+      .co__card:nth-child(even){--off:0px}
       .co__dots{display:flex; justify-content:center; gap:8px; margin-top:6px}
       .co__dots i{width:7px; height:7px; border-radius:99px; background:rgba(35,36,30,.2); transition:width .4s ease, background .4s ease}
       .co__dots i.on{width:26px; background:var(--sage)}
@@ -1343,6 +1345,48 @@
       #bsport-widget-chacha .bs-calendar-search__container{min-width:0 !important; flex:0 0 78% !important}
     }
 
+    /* ---------- ABONNEMENTS ---------- */
+    .ab{background:var(--offwhite); color:var(--ink); padding:clamp(80px,10vw,140px) 24px}
+    .ab__inner{max-width:1180px; margin:0 auto}
+    .ab__head{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr); gap:48px; align-items:end; margin-bottom:clamp(40px,5vw,64px)}
+    .ab__head .xh2 em{color:var(--sage)}
+    .ab__lead{font-size:16px; line-height:1.75; margin:0; max-width:430px; justify-self:end}
+    .ab__grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; list-style:none; margin:0; padding:0}
+    .ab__card{display:flex; flex-direction:column; height:100%; background:var(--white); border-radius:26px; padding:30px 24px 24px; box-shadow:0 0 0 1px rgba(35,36,30,.08), 0 30px 60px -44px rgba(35,36,30,.45)}
+    .ab__card > div{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+    .ab__name{margin:0; font-family:var(--serif); font-weight:700; font-size:clamp(26px,2.4vw,32px); line-height:1}
+    .ab__name small{display:block; margin-top:8px; font-family:var(--sans); font-weight:600; font-size:11px; letter-spacing:.2em; text-transform:uppercase}
+    .ab__price{margin:34px 0 0; font-family:var(--serif); font-weight:700; font-size:clamp(38px,3.3vw,46px); line-height:1; white-space:nowrap}
+    .ab__price small{font-family:var(--sans); font-weight:500; font-size:14px; letter-spacing:.02em; margin-left:6px}
+    .ab__per{margin:18px 0 26px; padding-top:16px; border-top:1px solid rgba(35,36,30,.14); font-size:14px; line-height:1.5; font-weight:500}
+    .ab__card .xbtn{margin-top:auto; width:100%; padding:16px 12px; font-family:var(--sans)}
+    .ab__card--full{background:var(--ink); color:var(--offwhite); box-shadow:0 30px 60px -36px rgba(35,36,30,.7)}
+    .ab__card--full .ab__per{border-top-color:rgba(241,238,235,.25)}
+    .ab__card--full .xbtn--light:hover{background:var(--sage); color:var(--ink)}
+    .ab__foot{display:flex; flex-wrap:wrap; gap:14px 36px; list-style:none; margin:clamp(30px,4vw,44px) 0 0; padding:28px 0 0; border-top:1px solid rgba(35,36,30,.15)}
+    .ab__foot li{display:flex; align-items:center; gap:12px; font-size:15px; line-height:1.5; font-weight:500}
+    .ab__foot svg{flex:none; width:26px; height:26px; padding:5px; border-radius:50%; background:var(--sage); stroke:var(--white); fill:none; stroke-width:2.2}
+    .ab__foot a{color:var(--ink); font-weight:600; text-underline-offset:4px}
+    @media (hover:hover){ .ab__card{transition:transform .5s cubic-bezier(.2,.8,.2,1)} .ab__card:hover{transform:translateY(-6px)} }
+    @media (max-width:1100px){ .ab__grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+    @media (max-width:760px){
+      .ab{padding-left:16px; padding-right:16px}
+      .ab__head{grid-template-columns:1fr; gap:22px}
+      .ab__lead{justify-self:start}
+      .ab__grid{gap:10px}
+      .ab__card{border-radius:20px; padding:22px 16px 16px}
+      .ab__name{font-size:20px}
+      .ab__name small{font-size:10px; letter-spacing:.14em}
+      .ab__price{margin-top:22px; font-size:clamp(30px,9vw,44px)}
+      .ab__price small{display:block; font-size:12px; margin:6px 0 0}
+      .ab__per{font-size:13px; margin:14px 0 18px; padding-top:12px}
+      .ab__card .xbtn{padding:14px 6px; font-size:11px; letter-spacing:.1em}
+      .ab__foot{flex-direction:column}
+    }
+    #bsport-widget-abo .bs-setup-variable{background:var(--white) !important}
+    #bsport-widget-abo .pk-hit{border-radius:18px; box-shadow:0 0 0 3px var(--rose), 0 18px 40px -24px rgba(35,36,30,.5) !important; transition:box-shadow .4s ease}
+    .pk__mount[hidden]{display:none}
+
     /* ---------- OFFRE ABONNEMENT : SAC OFFERT ---------- */
     .of{position:relative; overflow:hidden; isolation:isolate; background:var(--rose); color:var(--ink); padding:clamp(80px,10vw,140px) 24px}
     .of__ghost{position:absolute; z-index:-1; left:-2vw; bottom:-5vw; font-family:var(--serif); font-weight:700; font-size:clamp(180px,24vw,400px); line-height:1; color:rgba(241,238,235,.35); white-space:nowrap; pointer-events:none; user-select:none}
@@ -1449,8 +1493,14 @@
       .mobile-menu li a{font-size:28px; padding:13px 0}
       .brand .btn{padding:16px 22px; letter-spacing:.16em; white-space:nowrap}
     }
+    @media (max-width:1480px) and (min-width:901px){
+      .nav ul{gap:20px; white-space:nowrap} .nav{font-size:12px; letter-spacing:.12em}
+    }
     @media (max-width:1240px) and (min-width:901px){
-      .nav ul{gap:22px} .nav{font-size:12px}
+      .nav ul{gap:16px} .nav{font-size:11px; letter-spacing:.1em}
+    }
+    @media (max-width:1040px) and (min-width:901px){
+      .nav ul{gap:9px} .nav{font-size:10.5px; letter-spacing:.03em}
     }
 
     /* ---------- SAC DÉTOURÉ ---------- */
@@ -1616,6 +1666,7 @@
       <li><a href="#cours">Les cours</a></li>
       <li><a href="#coachs">Coachs</a></li>
       <li><a href="#planning">Planning</a></li>
+      <li><a href="#abonnements">Abonnements</a></li>
       <li><a href="#offres">Offres</a></li>
       <li><a href="#gift-card">Cartes</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -1635,10 +1686,11 @@
       <li><a href="#reformer">Reformer<small>03</small></a></li>
       <li><a href="#coachs">Coachs<small>04</small></a></li>
       <li><a href="#planning">Planning<small>05</small></a></li>
-      <li><a href="#offres">Sac offert<small>06</small></a></li>
-      <li><a href="#gift-card">Cartes &amp; cadeaux<small>07</small></a></li>
-      <li><a href="#boissons">Boissons<small>08</small></a></li>
-      <li><a href="#contact">Contact<small>09</small></a></li>
+      <li><a href="#abonnements">Abonnements<small>06</small></a></li>
+      <li><a href="#offres">Sac offert<small>07</small></a></li>
+      <li><a href="#gift-card">Cartes &amp; cadeaux<small>08</small></a></li>
+      <li><a href="#boissons">Boissons<small>09</small></a></li>
+      <li><a href="#contact">Contact<small>10</small></a></li>
     </ul>
     <div class="mm-foot">
       <a href="#contact" class="mm-cta">Réserver un cours</a>
@@ -1877,7 +1929,7 @@
       <p class="co__kicker" data-up>Nos coachs</p>
       <h2 class="co__title" id="co-title"><span data-split>Des coachs qui</span><em data-split>vous connaissent.</em></h2>
     </div>
-    <p class="co__lead" data-up>Chez Chacha, on ne vous lâche pas dans un cours. Six coachs passionnés, qui retiennent votre prénom, corrigent chaque posture et adaptent chaque séance à votre corps.</p>
+    <p class="co__lead" data-up>Chez Chacha, on ne vous lâche pas dans un cours. Sept coachs passionnés, qui retiennent votre prénom, corrigent chaque posture et adaptent chaque séance à votre corps.</p>
   </div>
   <ul class="co__rail">
     <li class="co__card" style="--k:0">
@@ -1964,8 +2016,22 @@
         <ul class="co__tags"><li>Reformer</li><li>Tonicité</li></ul>
       </div>
     </li>
+    <li class="co__card" style="--k:6">
+      <div class="co__frame" data-photo>
+        <img src="image/coachs/lea.jpg" alt="Léa, coach Hot Pilates · Reformer chez Chacha" loading="lazy" width="840" height="1176" onload="this.parentNode.classList.add('has-img')" onerror="this.style.display='none'">
+        <div class="co__ph" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="8"/><path d="M9 42c1.8-8.4 8-13 15-13s13.2 4.6 15 13"/></svg><small>Photo</small></div>
+        <span class="co__spec">Hot Pilates</span>
+      </div>
+      <div class="co__line" aria-hidden="true"></div>
+      <div class="co__body">
+        <h3 class="co__name">Léa</h3>
+        <span class="co__role">Hot Pilates · Reformer</span>
+        <p class="co__desc">De l'intensité du Hot Pilates à la finesse du Reformer, elle vous guide avec exigence et douceur pour renforcer tout le corps.</p>
+        <ul class="co__tags"><li>Hot Pilates</li><li>Reformer</li></ul>
+      </div>
+    </li>
   </ul>
-  <div class="co__dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="co__dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="co__quote" data-up>
     <p>« Ici, personne n'est un numéro. On vous voit, on vous guide, on vous fait progresser. »</p>
     <a href="#planning">Réserver un cours</a>
@@ -1986,6 +2052,54 @@
       <p>Les places sont limitées pour garder des cours personnalisés. Une question avant de réserver ? Appelez-nous, on vous répond tout de suite.</p>
       <a class="xbtn xbtn--ink" href="tel:+33616709400"><svg viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Nous appeler</a>
     </div>
+  </div>
+</section>
+
+<section class="ab" id="abonnements" aria-labelledby="ab-title">
+  <div class="ab__inner">
+    <div class="ab__head">
+      <h2 class="xh2 xup" id="ab-title">Nos abonnements<em>au mois.</em></h2>
+      <p class="ab__lead xup d1">Un rendez-vous régulier avec vous-même, au meilleur tarif. Chaque abonnement donne accès à toutes les disciplines du studio : choisissez simplement votre rythme.</p>
+    </div>
+    <ul class="ab__grid">
+      <li class="xup">
+        <article class="ab__card">
+          <h3 class="ab__name">4 séances<small>par mois</small></h3>
+          <p class="ab__price">88&nbsp;€<small>/mois</small></p>
+          <p class="ab__per">Soit 22&nbsp;€ la séance</p>
+          <button type="button" class="xbtn xbtn--ink" data-ab-open=" 4 séances" data-ab-name="Abonnement 4 séances par mois">Je m'abonne</button>
+        </article>
+      </li>
+      <li class="xup d1">
+        <article class="ab__card">
+          <h3 class="ab__name">8 séances<small>par mois</small></h3>
+          <p class="ab__price">160&nbsp;€<small>/mois</small></p>
+          <p class="ab__per">Soit 20&nbsp;€ la séance</p>
+          <button type="button" class="xbtn xbtn--ink" data-ab-open=" 8 séances" data-ab-name="Abonnement 8 séances par mois">Je m'abonne</button>
+        </article>
+      </li>
+      <li class="xup d2">
+        <article class="ab__card">
+          <h3 class="ab__name">12 séances<small>par mois</small></h3>
+          <p class="ab__price">225&nbsp;€<small>/mois</small></p>
+          <p class="ab__per">Soit 18,75&nbsp;€ la séance</p>
+          <button type="button" class="xbtn xbtn--ink" data-ab-open=" 12 séances" data-ab-name="Abonnement 12 séances par mois">Je m'abonne</button>
+        </article>
+      </li>
+      <li class="xup d3">
+        <article class="ab__card ab__card--full">
+          <h3 class="ab__name">Illimité<small>tous les cours</small></h3>
+          <p class="ab__price">300&nbsp;€<small>/mois</small></p>
+          <p class="ab__per">Autant de séances que vous voulez</p>
+          <button type="button" class="xbtn xbtn--light" data-ab-open="illimité" data-ab-name="Illimité">Je m'abonne</button>
+        </article>
+      </li>
+    </ul>
+    <ul class="ab__foot xup d3">
+      <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Reformer, Hot Pilates et Yoga inclus</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Réglé en 12 mensualités</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span>Tote bag Chacha <a href="#offres">offert</a></span></li>
+    </ul>
   </div>
 </section>
 
@@ -2138,7 +2252,8 @@
           <li><a href="#cours">Nos cours</a></li>
           <li><a href="#reformer">Le Reformer</a></li>
           <li><a href="#planning">Le planning</a></li>
-          <li><a href="#offres">Abonnement · sac offert</a></li>
+          <li><a href="#abonnements">Abonnements</a></li>
+          <li><a href="#offres">Sac offert</a></li>
           <li><a href="#gift-card">Cartes</a></li>
         </ul>
       </div>
@@ -2499,6 +2614,7 @@
     </header>
     <div class="pk__body">
       <div id="bsport-widget-pass" class="pk__mount"><p class="pk__loading">Chargement des cartes…</p></div>
+      <div id="bsport-widget-abo" class="pk__mount" hidden><p class="pk__loading">Chargement des abonnements…</p></div>
     </div>
   </div>
 </div>
@@ -2521,7 +2637,7 @@
 <script>
 /* reveal des nouvelles sections */
 (function(){
-  var secs=document.querySelectorAll('.pl,.of,.gc');
+  var secs=document.querySelectorAll('.pl,.ab,.of,.gc');
   secs.forEach(function(s){
     if(!('IntersectionObserver' in window)){ s.classList.add('is-in'); return; }
     new IntersectionObserver(function(e,o){ if(e[0].isIntersecting){ s.classList.add('is-in'); o.disconnect(); } },{threshold:.15}).observe(s);
@@ -2609,7 +2725,7 @@
   function open(all){
     var p=PACKS[cur.a][cur.i];
     choice.innerHTML = (all ? '' : 'Votre choix : <b>'+p.n+'</b>, mise en avant ci-dessous. ')+'Étudiant·e ? <b>−10 %</b> avec votre code promo, <a href="mailto:chachapilates@gmail.com?subject=Code%20promo%20%C3%A9tudiant&body=Bonjour%2C%0A%0AJe%20suis%20%C3%A9tudiant%C2%B7e%20et%20j%27aimerais%20recevoir%20le%20code%20promo%20de%2010%20%25.%0A%0AMerci%20!">à demander par e-mail</a>.';
-    last=document.activeElement; ensure(); if(!all) focusPack(p, cur.a);
+    mode(false); last=document.activeElement; ensure(); if(!all) focusPack(p, cur.a);
     pop.classList.add('open'); pop.setAttribute('aria-hidden','false'); document.body.classList.add('modal-lock');
     setTimeout(function(){ pop.querySelector('.pk__box').focus({preventScroll:true}); },350);
   }
@@ -2619,6 +2735,41 @@
   pop.addEventListener('click',function(e){ if(e.target===pop) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && pop.classList.contains('open')) close(); });
   window.chachaCartes=open;
+
+  /* abonnements : même fenêtre, widget bsport « abonnements » */
+  var ttl=document.getElementById('pk-title'), passM=document.getElementById('bsport-widget-pass'), aboM=document.getElementById('bsport-widget-abo'), aboMounted=false;
+  function mode(abo){ ttl.textContent=abo?'Nos abonnements':'Nos cartes'; passM.hidden=abo; aboM.hidden=!abo; }
+  function mountAbo(n){ n=n||1; if(n>80) return; if(!window.BsportWidget) return setTimeout(function(){ mountAbo(n+1); },100*Math.min(n,10));
+    aboM.innerHTML='';
+    window.BsportWidget.mount({ parentElement:'bsport-widget-abo', companyId:5694, franchiseId:null, dialogMode:1, widgetType:'subscription', showFab:false, fullScreenPopup:false, styles:undefined, config:{ subscription:{} } });
+  }
+  function ensureAbo(){
+    if(aboMounted) return; aboMounted=true;
+    if(!window.BsportWidget && !document.getElementById('bsport-widget-cdn')){
+      var sc=document.createElement('script'); sc.id='bsport-widget-cdn'; sc.src='https://cdn.bsport.io/scripts/widget.js'; document.head.appendChild(sc);
+    }
+    mountAbo();
+  }
+  function focusAbo(m, n){
+    n=n||0; if(n>60) return;
+    var body=pop.querySelector('.pk__body'), hit=null;
+    aboM.querySelectorAll('.bs-contract-card').forEach(function(c){
+      if(hit) return;
+      var t=c.querySelector('.bs-contract-card__title'); if(!t) return;
+      if((' '+t.textContent.toLowerCase().replace(/\s+/g,' ')+' ').indexOf(m)>-1) hit=c;
+    });
+    if(!hit) return setTimeout(function(){ focusAbo(m, n+1); },250);
+    aboM.querySelectorAll('.pk-hit').forEach(function(e){ e.classList.remove('pk-hit'); });
+    hit.classList.add('pk-hit');
+    body.scrollTo({ top: hit.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 24, behavior:'smooth' });
+  }
+  document.querySelectorAll('[data-ab-open]').forEach(function(b){ b.addEventListener('click',function(){
+    mode(true);
+    choice.innerHTML='Votre choix : <b>'+b.getAttribute('data-ab-name')+'</b>, mis en avant ci-dessous. Le tote bag Chacha est offert avec votre abonnement.';
+    last=document.activeElement; ensureAbo(); focusAbo(b.getAttribute('data-ab-open'));
+    pop.classList.add('open'); pop.setAttribute('aria-hidden','false'); document.body.classList.add('modal-lock');
+    setTimeout(function(){ pop.querySelector('.pk__box').focus({preventScroll:true}); },350);
+  }); });
 })();
 /* pop-up offre : 40 s après le premier scroll, une fois par session */
 (function(){
