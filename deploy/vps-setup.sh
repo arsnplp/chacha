@@ -112,4 +112,4 @@ nginx -t && systemctl reload nginx
 
 echo
 echo "Terminé. Le site est servi en HTTP pour $DOMAIN."
-echo "Quand le DNS pointe sur ce serveur :  DOMAIN=$DOMAIN bash $0 https"
+echo "Quand le DNS pointe sur ce serveur :  DOMAIN=$DOMAIN bash vps-setup.sh https"
