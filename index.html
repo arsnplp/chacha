@@ -1346,8 +1346,8 @@
     }
 
     /* ---------- AVIS GOOGLE ---------- */
-    .av{background:var(--sage); color:var(--offwhite); padding:clamp(64px,8vw,110px) 24px}
-    .av__inner{max-width:1180px; margin:0 auto; display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(36px,6vw,96px); align-items:center}
+    .av{background:var(--sage); color:var(--offwhite); padding:clamp(64px,8vw,110px) 0; overflow:hidden}
+    .av__inner{max-width:1180px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(36px,6vw,96px); align-items:center}
     .av__score{display:grid; justify-items:center; gap:14px; padding:clamp(30px,3.6vw,46px) clamp(34px,4.4vw,60px); border-radius:999px 999px 24px 24px; background:var(--offwhite); color:var(--ink); text-align:center; box-shadow:0 40px 70px -40px rgba(35,36,30,.55)}
     .av__score b{font-family:var(--serif); font-weight:700; font-size:clamp(72px,8vw,112px); line-height:.9; margin-top:clamp(20px,3vw,40px)}
     .av__score b small{font-size:.42em; font-weight:300}
@@ -1356,11 +1356,23 @@
     .av__score span{font-size:11px; font-weight:600; letter-spacing:.2em; text-transform:uppercase}
     .av__text .xh2 em{color:var(--offwhite)}
     .av__text p{font-size:17px; line-height:1.75; font-weight:400; margin:26px 0 34px; max-width:520px}
+    .av__rail{display:flex; gap:18px; margin:clamp(44px,5vw,72px) 0 0; padding:8px 24px 30px; list-style:none; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; cursor:grab}
+    .av__rail::-webkit-scrollbar{display:none}
+    .av__rail.drag{cursor:grabbing; user-select:none}
+    .av__card{flex:0 0 min(380px,82vw); display:flex; flex-direction:column; gap:16px; background:var(--white); color:var(--ink); border-radius:24px; padding:26px 26px 24px; box-shadow:0 26px 50px -34px rgba(35,36,30,.6)}
+    .av__who{display:flex; align-items:center; gap:14px}
+    .av__who img{width:48px; height:48px; border-radius:50%; flex:none; object-fit:cover}
+    .av__who b{display:block; font-size:15px; font-weight:600; line-height:1.3}
+    .av__who .av__stars{margin-top:5px; gap:3px}
+    .av__who .av__stars svg{width:15px; height:15px}
+    .av__g{margin-left:auto; width:24px; height:24px; flex:none}
+    .av__card p{margin:0; font-size:15px; line-height:1.65; font-weight:400}
     @media (max-width:760px){
-      .av{padding-left:16px; padding-right:16px}
-      .av__inner{grid-template-columns:1fr; justify-items:center; text-align:center}
+      .av__inner{padding:0 16px; grid-template-columns:1fr; justify-items:center; text-align:center}
       .av__text p{margin-left:auto; margin-right:auto}
       .av__text .xbtn{width:100%}
+      .av__rail{padding:8px 16px 26px; gap:12px}
+      .av__card{padding:22px 20px 20px; border-radius:20px}
     }
 
     /* ---------- ABONNEMENTS ---------- */
@@ -2031,7 +2043,7 @@
         <h3 class="co__name">Lou</h3>
         <span class="co__role">Reformer</span>
         <p class="co__desc">Des cours Reformer dynamiques et bien construits. Elle vous pousse à vous dépasser, toujours avec bienveillance.</p>
-        <ul class="co__tags"><li>Reformer</li><li>Tonicité</li></ul>
+        <ul class="co__tags"><li>Reformer</li></ul>
       </div>
     </li>
     <li class="co__card" style="--k:6">
@@ -2061,14 +2073,36 @@
     <div class="av__score xup">
       <b>5<small>/5</small></b>
       <div class="av__stars" role="img" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg></div>
-      <span>41 avis sur Google</span>
+      <span>47 avis sur Google</span>
     </div>
     <div class="av__text">
       <h2 class="xh2 xup" id="av-title">Vos avis<em>sur Google.</em></h2>
-      <p class="xup d1">Le studio est noté 5 sur 5 sur Google, sur 41 avis. Merci à toutes celles et ceux qui ont pris le temps de partager leur expérience.</p>
+      <p class="xup d1">Le studio est noté 5 sur 5 sur Google, sur 47 avis. Merci à toutes celles et ceux qui ont pris le temps de partager leur expérience.</p>
       <a class="xbtn xbtn--light xup d2" href="https://www.google.com/maps/search/?api=1&query=Chacha+pilates+studio+60+avenue+de+la+Grande+B%C3%A9gude+13770+Venelles" target="_blank" rel="noopener">Lire les avis sur Google</a>
     </div>
   </div>
+  <ul class="av__rail" data-av-rail aria-label="Avis Google du studio">
+      <li class="av__card">
+        <div class="av__who"><img src="image/avis/thais.png" alt="" width="48" height="48" loading="lazy"><div><b>Thais Delannoy</b><div class="av__stars" role="img" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg></div></div><svg class="av__g" viewBox="0 0 48 48" role="img" aria-label="Avis Google"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.5 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M46.900 24.500c0-1.600-.100-3.100-.400-4.500H24v9h12.900c-.600 3-2.200 5.500-4.700 7.200l7.600 5.900c4.500-4.100 7.100-10.200 7.100-17.600z"/><path fill="#FBBC05" d="M10.500 28.600c-.500-1.400-.800-3-.800-4.600s.300-3.200.800-4.600l-7.900-6.200C.900 16.500 0 20.100 0 24s.900 7.500 2.600 10.800l7.900-6.200z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.200-13.500-10l-7.900 6.200C6.500 42.600 14.600 48 24 48z"/></svg></div>
+        <p>Super expérience chez Chacha Pilates ! 🧘🏼‍♀️✨ Un endroit accueillant et agréable, avec une ambiance au top. Les séances sont vraiment appréciables et permettent de prendre du temps pour soi. Je recommande à 100 % ! 🤍</p>
+      </li>
+      <li class="av__card">
+        <div class="av__who"><img src="image/avis/manon.png" alt="" width="48" height="48" loading="lazy"><div><b>Manon Cracchiolo</b><div class="av__stars" role="img" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg></div></div><svg class="av__g" viewBox="0 0 48 48" role="img" aria-label="Avis Google"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.5 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M46.900 24.500c0-1.600-.100-3.100-.400-4.500H24v9h12.900c-.600 3-2.200 5.500-4.700 7.200l7.600 5.900c4.500-4.100 7.100-10.200 7.100-17.600z"/><path fill="#FBBC05" d="M10.500 28.600c-.500-1.400-.800-3-.800-4.600s.300-3.200.800-4.600l-7.900-6.200C.900 16.500 0 20.100 0 24s.900 7.500 2.600 10.800l7.900-6.200z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.200-13.500-10l-7.900 6.200C6.500 42.600 14.600 48 24 48z"/></svg></div>
+        <p>J’ai récemment eu l’occasion de participer à plusieurs séances de Pilates dans ce studio et j’ai adoré l’expérience ! Les cours sont de grande qualité et parfaitement adaptés à tous les niveaux. Les locaux sont magnifiques, l’ambiance est top et l’accueil est toujours chaleureux. On s’y sent tout de suite bien ! Une très belle découverte que je recommande sans hésiter. Merci !! 😚😚😚</p>
+      </li>
+      <li class="av__card">
+        <div class="av__who"><img src="image/avis/lou.png" alt="" width="48" height="48" loading="lazy"><div><b>Lou Masselot</b><div class="av__stars" role="img" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg></div></div><svg class="av__g" viewBox="0 0 48 48" role="img" aria-label="Avis Google"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.5 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M46.900 24.500c0-1.600-.100-3.100-.400-4.500H24v9h12.900c-.600 3-2.200 5.500-4.700 7.200l7.600 5.900c4.500-4.100 7.100-10.200 7.100-17.600z"/><path fill="#FBBC05" d="M10.500 28.600c-.500-1.400-.800-3-.800-4.600s.300-3.200.800-4.600l-7.900-6.200C.900 16.500 0 20.100 0 24s.900 7.500 2.600 10.800l7.900-6.200z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.200-13.500-10l-7.900 6.200C6.500 42.600 14.600 48 24 48z"/></svg></div>
+        <p>Studio hyper agréable !! Fiona sait nous mettre à l’aise et les coach sont super. Je recommande</p>
+      </li>
+      <li class="av__card">
+        <div class="av__who"><img src="image/avis/lade.png" alt="" width="48" height="48" loading="lazy"><div><b>La De</b><div class="av__stars" role="img" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg></div></div><svg class="av__g" viewBox="0 0 48 48" role="img" aria-label="Avis Google"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.5 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M46.900 24.500c0-1.600-.100-3.100-.400-4.500H24v9h12.900c-.600 3-2.200 5.500-4.700 7.200l7.600 5.900c4.500-4.100 7.100-10.200 7.100-17.600z"/><path fill="#FBBC05" d="M10.500 28.600c-.500-1.400-.800-3-.800-4.600s.300-3.200.800-4.600l-7.900-6.200C.900 16.500 0 20.100 0 24s.900 7.500 2.600 10.800l7.900-6.200z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.200-13.500-10l-7.900 6.200C6.500 42.600 14.600 48 24 48z"/></svg></div>
+        <p>Un studio très agréable, avec une ambiance chaleureuse et accueillante. On s’y sent bien dès qu’on passe la porte ! Les cours se déroulent dans une atmosphère bienveillante, idéale pour prendre du temps pour soi. Une belle découverte que je recommande avec plaisir !</p>
+      </li>
+      <li class="av__card">
+        <div class="av__who"><img src="image/avis/09user.png" alt="" width="48" height="48" loading="lazy"><div><b>09 user</b><div class="av__stars" role="img" aria-label="5 étoiles sur 5"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg></div></div><svg class="av__g" viewBox="0 0 48 48" role="img" aria-label="Avis Google"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.5 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M46.900 24.500c0-1.600-.100-3.100-.400-4.500H24v9h12.900c-.600 3-2.200 5.500-4.700 7.200l7.600 5.900c4.500-4.100 7.100-10.200 7.100-17.600z"/><path fill="#FBBC05" d="M10.500 28.600c-.500-1.400-.800-3-.800-4.600s.300-3.200.800-4.600l-7.900-6.200C.900 16.500 0 20.100 0 24s.900 7.500 2.600 10.800l7.900-6.200z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.200-13.500-10l-7.900 6.200C6.500 42.600 14.600 48 24 48z"/></svg></div>
+        <p>Super chaleureux, coach super et accueil génial ! Bonne ambiance et endroit vraiment agréable. Je recommande 💗</p>
+      </li>
+  </ul>
 </section>
 
 <section class="pl" id="planning" aria-labelledby="pl-title">
@@ -2294,7 +2328,7 @@
 
     <div class="footer-bottom">
       <span>© 2026 Chacha Pilates Studio · Venelles</span>
-      <span class="rating"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg>5/5 sur Google · 41 avis</span>
+      <span class="rating"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8z"/></svg>5/5 sur Google · 47 avis</span>
       <div class="legal">
         <a href="#">Mentions légales</a>
         <a href="#">Politique de confidentialité</a>
@@ -2675,6 +2709,32 @@
     if(!('IntersectionObserver' in window)){ s.classList.add('is-in'); return; }
     new IntersectionObserver(function(e,o){ if(e[0].isIntersecting){ s.classList.add('is-in'); o.disconnect(); } },{threshold:.15}).observe(s);
   });
+})();
+/* avis Google : défilement continu (pause au survol ou au toucher, glisser possible) */
+(function(){
+  var r=document.querySelector('[data-av-rail]'); if(!r) return;
+  var items=[].slice.call(r.children);
+  for(var k=0;k<2;k++) items.forEach(function(c){ var d=c.cloneNode(true); d.setAttribute('aria-hidden','true'); r.appendChild(d); });
+  var first=items[0], firstClone=r.children[items.length];
+  function span(){ return firstClone.offsetLeft-first.offsetLeft; }
+  function wrap(){ var w=span(); if(w>0 && r.scrollLeft>=w) r.scrollLeft-=w; }
+  var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var paused=false, vis=false, pos=0, last=0, hold=0;
+  function tick(t){
+    if(vis && !paused && !reduce && t>hold){ var dt=Math.min(t-(last||t),50); if(Math.abs(pos-r.scrollLeft)>2) pos=r.scrollLeft; pos+=dt*0.04; var w=span(); if(w>0 && pos>=w) pos-=w; r.scrollLeft=pos; }
+    last=t; requestAnimationFrame(tick);
+  }
+  r.addEventListener('scroll',wrap,{passive:true});
+  r.addEventListener('mouseenter',function(){ paused=true; });
+  r.addEventListener('mouseleave',function(){ paused=false; down=false; r.classList.remove('drag'); });
+  r.addEventListener('touchstart',function(){ paused=true; },{passive:true});
+  r.addEventListener('touchend',function(){ paused=false; hold=performance.now()+2500; },{passive:true});
+  var down=false, sx=0, sl=0;
+  r.addEventListener('mousedown',function(e){ down=true; sx=e.pageX; sl=r.scrollLeft; r.classList.add('drag'); e.preventDefault(); });
+  window.addEventListener('mousemove',function(e){ if(!down) return; var w=span(), x=sl-(e.pageX-sx); if(w>0){ x=((x%w)+w)%w; } r.scrollLeft=x; });
+  window.addEventListener('mouseup',function(){ down=false; r.classList.remove('drag'); });
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(e){ vis=e[0].isIntersecting; }).observe(r); } else vis=true;
+  requestAnimationFrame(tick);
 })();
 /* planning : widget bsport officiel du studio (chargé à l'approche de la section) */
 (function(){
