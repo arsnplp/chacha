@@ -98,11 +98,13 @@ server {
 
     # Médias et polices : cache long. Page : toujours revalidée, pour voir les mises à jour tout de suite.
     location ~* \.(woff2?|otf|ttf|jpe?g|png|webp|svg|ico|mp4|webm)\$ { expires 30d; add_header Cache-Control "public"; }
-    location ~* \.html\$ { add_header Cache-Control "no-cache"; }
+    # (nginx n'hérite pas des add_header du serveur dans un bloc qui en a : on les répète ici)
+    location ~* \.html\$ { add_header Cache-Control "no-cache"; add_header X-Content-Type-Options nosniff always; add_header Referrer-Policy strict-origin-when-cross-origin always; }
 
     add_header X-Content-Type-Options nosniff always;
     add_header Referrer-Policy strict-origin-when-cross-origin always;
 
+    error_page 404 /404.html;
     location / { try_files \$uri \$uri/ =404; }
 }
 EOF

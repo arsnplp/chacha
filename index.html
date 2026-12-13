@@ -53,9 +53,25 @@
       "opens": "07:30",
       "closes": "20:30"
     },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=Chacha+pilates+studio+60+avenue+de+la+Grande+B%C3%A9gude+13770+Venelles",
+    "currenciesAccepted": "EUR",
     "sameAs": ["https://www.instagram.com/chachapilates/"]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://chachapilatesvenelles.com/#site",
+    "url": "https://chachapilatesvenelles.com/",
+    "name": "Chacha Pilates Studio",
+    "inLanguage": "fr-FR",
+    "publisher": { "@id": "https://chachapilatesvenelles.com/#studio" }
+  }
+  </script>
+  <link rel="preload" as="image" href="image/header-detente.jpg" media="(min-width: 901px)" fetchpriority="high">
+  <link rel="preload" as="image" href="image/header-detente-mobile.jpg" media="(max-width: 900px)" fetchpriority="high">
+  <link rel="preload" href="fonts/TANMeringue.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet">
@@ -64,7 +80,6 @@
     @font-face {
       font-family: "TAN Meringue";
       src: url("fonts/TANMeringue.woff2") format("woff2"),
-           url("fonts/TANMeringue.woff") format("woff"),
            url("fonts/TANMeringue.otf") format("opentype"),
            url("fonts/TANMeringue.ttf") format("truetype");
       font-weight: 300 700; font-style: normal; font-display: swap;
@@ -1823,13 +1838,13 @@
     </div>
 
     <div class="carousel-wrap">
-    <img class="dog" src="image/chienaudessus.webp" alt="" aria-hidden="true">
+    <img class="dog" src="image/chienaudessus.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy">
     <div class="bubble" data-bubble aria-live="polite"><span data-bubble-text></span><span class="cursor"></span></div>
     <div class="carousel" data-carousel>
-      <div class="slide active"><img src="image/img1.webp" alt="Devanture du studio Chacha Pilates"></div>
-      <div class="slide"><img src="image/img2.webp" alt="Espace d'accueil du studio"></div>
-      <div class="slide"><img src="image/img3.webp" alt="Salle de Reformers"></div>
-      <div class="slide"><img src="image/img4.webp" alt="Cours collectif sur Reformer"></div>
+      <div class="slide active"><img src="image/img1.webp" alt="Devanture du studio Chacha Pilates" width="941" height="1672" loading="lazy"></div>
+      <div class="slide"><img src="image/img2.webp" alt="Espace d'accueil du studio" width="941" height="1672" loading="lazy"></div>
+      <div class="slide"><img src="image/img3.webp" alt="Salle de Reformers" width="941" height="1672" loading="lazy"></div>
+      <div class="slide"><img src="image/img4.webp" alt="Cours collectif sur Reformer" width="943" height="1668" loading="lazy"></div>
       <span class="counter"><span data-current>1</span> / <span data-total>4</span></span>
       <span class="caption" data-caption>Le studio</span>
       <div class="dots" data-dots></div>
@@ -1845,20 +1860,20 @@
   <div class="cours-inner">
     <div class="cours-grid">
       <a href="#reformer" class="cours-card">
-        <img src="image/reformer.webp" alt="Cours de Reformer">
+        <img src="image/reformer.webp" alt="Cours de Reformer" width="1070" height="1470" loading="lazy">
         <div class="label"><b>Reformer</b><p>Renforcement profond et précision du geste sur machine, en petit groupe.</p></div>
       </a>
       <a href="#hot-pilates" class="cours-card">
-        <img src="image/pilate-mat.webp" alt="Cours de Hot Pilates">
+        <img src="image/pilate-mat.webp" alt="Cours de Hot Pilates" width="1071" height="1468" loading="lazy">
         <div class="label"><b>Hot Pilates</b><p>Le Pilates dans une salle chauffée : on gaine, on transpire et on relâche les tensions en profondeur.</p></div>
       </a>
       <a href="#yoga" class="cours-card">
-        <img src="image/yog.webp" alt="Cours de Yoga">
+        <img src="image/yog.webp" alt="Cours de Yoga" width="1071" height="1469" loading="lazy">
         <div class="label"><b>Yoga</b><p>Souffle, mobilité et détente pour relâcher les tensions et retrouver le calme.</p></div>
       </a>
     </div>
     <a href="#boissons" class="cours-banner">
-      <img src="image/boissonbaniere.webp" alt="Healthy Drinks Chacha">
+      <img src="image/boissonbaniere.webp" alt="Healthy Drinks Chacha" width="2048" height="768" loading="lazy">
     </a>
   </div>
 </section>
@@ -1973,7 +1988,7 @@
       <div class="yg__line" aria-hidden="true"></div>
       <div class="yg__arch">
         <div class="yg__track" data-yg-track>
-          <video src="video/yoga/yoga.mp4" poster="image/yoga-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <video src="video/yoga/yoga.mp4" poster="image/yoga-poster.jpg" loading="lazy" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
           <video src="video/yoga/yoga-2.mp4" poster="image/yoga-poster-2.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
           <video src="video/yoga/yoga-3.mp4" poster="image/yoga-poster-3.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
           <video src="video/yoga/yoga-4.mp4" poster="image/yoga-poster-4.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -2000,7 +2015,7 @@
     <div class="pm__visual">
       <div class="pm__line" aria-hidden="true"></div>
       <div class="pm__pill">
-        <video src="video/pilates-mat/pilates-mat.mp4" poster="image/pilates-mat-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <video src="video/pilates-mat/pilates-mat.mp4" poster="image/pilates-mat-poster.jpg" loading="lazy" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
       </div>
       <div class="pm__sticker" aria-hidden="true"><span>hot<small>salle chauffée</small></span></div>
     </div>
@@ -2249,7 +2264,7 @@
   <div class="of__ghost" aria-hidden="true">club</div>
   <div class="of__inner">
     <div class="of__media xup">
-      <div class="of__stage"><span class="of__disc" aria-hidden="true"></span><img class="of__bag" src="image/sac-chacha.webp" alt="Tote bag blanc Chacha Pilates Club, logo vert sauge" loading="lazy"><span class="of__shadow" aria-hidden="true"></span></div>
+      <div class="of__stage"><span class="of__disc" aria-hidden="true"></span><img class="of__bag" src="image/sac-chacha.webp" alt="Tote bag blanc Chacha Pilates Club, logo vert sauge" width="954" height="1106" loading="lazy"><span class="of__shadow" aria-hidden="true"></span></div>
       <div class="of__badge" aria-hidden="true"><span>Offert<small>avec l'abonnement</small></span></div>
     </div>
     <div class="of__text">
@@ -2287,7 +2302,7 @@
     <div class="gc__stage xup d1" aria-hidden="true">
       <div class="gc__card2"></div>
       <div class="gc__card gc__card--img">
-        <img src="image/carte-cadeau.jpg" alt="" loading="lazy">
+        <img src="image/carte-cadeau.jpg" alt="" width="1577" height="984" loading="lazy">
         <div class="gc__value" data-gc-value>10 séances</div>
       </div>
       <p class="gc__caption" data-gc-caption>Pack 10 séances Reformer</p>
@@ -2302,13 +2317,13 @@
 
     <div class="fan" data-fan>
       <div class="fan-item pos-l" data-name="Ube latte" data-desc="Doux et vanillé, à la patate douce violette des Philippines. Sans caféine, 100 % plaisir.">
-        <img src="image/boissonube.webp" alt="Ube latte glacé Chacha">
+        <img src="image/boissonube.webp" alt="Ube latte glacé Chacha" width="1145" height="1374" loading="lazy">
       </div>
       <div class="fan-item pos-c" data-name="Matcha latte" data-desc="Thé vert matcha de cérémonie fouetté, lait d'avoine et glaçons. L'énergie douce qui dure.">
-        <img src="image/boissonmatcha.webp" alt="Matcha latte glacé Chacha">
+        <img src="image/boissonmatcha.webp" alt="Matcha latte glacé Chacha" width="1145" height="1374" loading="lazy">
       </div>
       <div class="fan-item pos-r" data-name="Café vanille" data-desc="Double espresso, lait froid et sirop de vanille maison. Le coup de boost après la séance.">
-        <img src="image/boissoncafevanillle.webp" alt="Café vanille glacé Chacha">
+        <img src="image/boissoncafevanillle.webp" alt="Café vanille glacé Chacha" width="1145" height="1374" loading="lazy">
       </div>
     </div>
 
@@ -2343,7 +2358,7 @@
     <div class="ban__img">
       <picture>
         <source media="(max-width:760px)" srcset="image/baniere-mobile.jpg">
-        <img src="image/baniere.jpg" srcset="image/baniere-900.jpg 900w, image/baniere.jpg 1731w" sizes="(max-width:760px) 100vw, 1500px" alt="Une élève en fente sur le Reformer, dans la lumière chaude du studio Chacha" loading="lazy">
+        <img src="image/baniere.jpg" srcset="image/baniere-900.jpg 900w, image/baniere.jpg 1731w" sizes="(max-width:760px) 100vw, 1500px" alt="Une élève en fente sur le Reformer, dans la lumière chaude du studio Chacha" width="1731" height="671" loading="lazy">
       </picture>
     </div>
     <div class="ban__inner">
@@ -2423,11 +2438,11 @@
   <div class="modal-box">
     <div class="islides" data-islides>
       <img src="image/insta/slide-1.jpg" alt="À savoir avant ton premier cours de Reformer, 1 sur 6" class="active">
-      <img src="image/insta/slide-2.jpg" alt="Slide 2 sur 6" loading="lazy">
-      <img src="image/insta/slide-3.jpg" alt="Slide 3 sur 6" loading="lazy">
-      <img src="image/insta/slide-4.jpg" alt="Slide 4 sur 6" loading="lazy">
-      <img src="image/insta/slide-5.jpg" alt="Slide 5 sur 6" loading="lazy">
-      <img src="image/insta/slide-6.jpg" alt="Slide 6 sur 6" loading="lazy">
+      <img src="image/insta/slide-2.jpg" alt="Chaussettes antidérapantes obligatoires pendant le cours, en vente au studio à 4 €" loading="lazy">
+      <img src="image/insta/slide-3.jpg" alt="Pas de cours par niveau : les coachs adaptent chaque exercice à chaque participant" loading="lazy">
+      <img src="image/insta/slide-4.jpg" alt="Une douche est à disposition au studio avec tous les produits nécessaires" loading="lazy">
+      <img src="image/insta/slide-5.jpg" alt="Arrivez quelques minutes en avance pour découvrir le Reformer avec le coach" loading="lazy">
+      <img src="image/insta/slide-6.jpg" alt="Les retards de plus de 10 minutes ne sont pas acceptés, l'échauffement étant essentiel" loading="lazy">
     </div>
     <button class="iarrow prev" data-iprev aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="iarrow next" data-inext aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -2651,14 +2666,18 @@
     document.addEventListener('mouseenter', () => { if (seen) c.classList.remove('hidden'); });
     addEventListener('mousedown', () => { tscale = 0.8; });
     addEventListener('mouseup', () => { tscale = 1; });
+    let running = false;
     function loop() {
       x += (tx - x) * FOLLOW; y += (ty - y) * FOLLOW;
       let d = ((tang - ang + 540) % 360) - 180; ang += d * TURN;
       scale += (tscale - scale) * 0.2;
       c.style.transform = 'translate(' + (x - SIZE / 2) + 'px,' + (y - SIZE / 2) + 'px) rotate(' + ang + 'deg) scale(' + scale + ')';
+      if (Math.abs(tx - x) < 0.01 && Math.abs(ty - y) < 0.01 && Math.abs(d) < 0.01 && Math.abs(tscale - scale) < 0.001) { running = false; return; }
       requestAnimationFrame(loop);
     }
-    loop();
+    function wake() { if (!running) { running = true; requestAnimationFrame(loop); } }
+    ['mousemove', 'mousedown', 'mouseup'].forEach(t => addEventListener(t, wake));
+    wake();
   })();
 </script>
 
@@ -2734,12 +2753,14 @@
     new IntersectionObserver(function(e,o){ if(e[0].isIntersecting){ s.classList.add('is-in'); o.disconnect(); } },{threshold:.15}).observe(s);
   } else s.classList.add('is-in');
   var rail=s.querySelector('.co__rail'), dots=s.querySelectorAll('.co__dots i'), cards=rail.children;
-  rail.addEventListener('scroll',function(){
+  var raf=0;
+  rail.addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(function(){ raf=0; upd(); }); },{passive:true});
+  function upd(){
     var best=0, min=1e9, x=rail.getBoundingClientRect().left;
     for(var i=0;i<cards.length;i++){ var d=Math.abs(cards[i].getBoundingClientRect().left-x-16); if(d<min){min=d;best=i;} }
     if(rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4) best=cards.length-1;
     dots.forEach(function(d,i){ d.classList.toggle('on',i===best); });
-  },{passive:true});
+  }
 })();
 </script>
 <script>
@@ -2790,7 +2811,7 @@
 <div class="op" id="offre-pop" role="dialog" aria-modal="true" aria-labelledby="op-title" aria-hidden="true">
   <div class="op__box" tabindex="-1">
     <button class="op__close" type="button" data-op-close aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="op__media"><img src="image/sac-chacha.webp" alt="Tote bag Chacha Pilates Club" loading="lazy"><span class="op__tag">Cadeau</span></div>
+    <div class="op__media"><img src="image/sac-chacha.webp" alt="Tote bag Chacha Pilates Club" width="954" height="1106" loading="lazy"><span class="op__tag">Cadeau</span></div>
     <div class="op__body">
       <h2 id="op-title">Votre sac Chacha<em>vous attend.</em></h2>
       <p>Abonnez-vous au studio et repartez avec le tote bag Chacha Pilates Club, offert. Appelez-nous, on vous trouve le créneau idéal en deux minutes.</p>
