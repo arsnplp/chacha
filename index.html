@@ -861,7 +861,18 @@
     .yg.is-in .yg__arch{clip-path:inset(0 0 0 0 round 999px 999px 18px 18px)}
     .yg__arch video{width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.18); transition:transform 2.4s cubic-bezier(.2,.8,.2,1) .2s}
     .yg.is-in .yg__arch video{transform:scale(1.02)}
-    .yg__arch::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(158,162,134,0) 55%,rgba(35,36,30,.3))}
+    .yg__arch::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(158,162,134,0) 55%,rgba(35,36,30,.3)); pointer-events:none; z-index:1}
+    .yg__track{display:flex; height:100%; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch}
+    .yg__track::-webkit-scrollbar{display:none}
+    .yg__track video{flex:0 0 100%; scroll-snap-align:center; scroll-snap-stop:always}
+    .yg__nav{position:absolute; left:0; right:0; bottom:18px; z-index:2; display:flex; justify-content:center; align-items:center; gap:14px}
+    .yg__nav button{width:40px; height:40px; border-radius:50%; border:1px solid rgba(241,238,235,.7); background:rgba(241,238,235,.16); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); color:var(--offwhite); display:grid; place-items:center; cursor:pointer; padding:0; transition:background .3s ease, color .3s ease}
+    .yg__nav button:hover{background:var(--offwhite); color:var(--ink)}
+    .yg__nav button:focus-visible{outline:2px solid var(--offwhite); outline-offset:3px}
+    .yg__nav svg{width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.6}
+    .yg__dots{display:flex; gap:6px}
+    .yg__dots i{width:6px; height:6px; border-radius:6px; background:rgba(241,238,235,.5); transition:width .3s ease, background .3s ease}
+    .yg__dots i.on{width:18px; background:var(--offwhite)}
     .yg__line{position:absolute; inset:-14px 14px 14px -14px; border:1px solid rgba(241,238,235,.55); border-radius:999px 999px 22px 22px; z-index:-1; opacity:0; transition:opacity 1.2s ease 1.2s}
     .yg.is-in .yg__line{opacity:1}
     .yg__badge{position:absolute; width:132px; height:132px; left:-56px; bottom:56px; animation:yg-spin 22s linear infinite}
@@ -1961,7 +1972,17 @@
     <div class="yg__visual">
       <div class="yg__line" aria-hidden="true"></div>
       <div class="yg__arch">
-        <video src="video/yoga/yoga.mp4" poster="image/yoga-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <div class="yg__track" data-yg-track>
+          <video src="video/yoga/yoga.mp4" poster="image/yoga-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <video src="video/yoga/yoga-2.mp4" poster="image/yoga-poster-2.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <video src="video/yoga/yoga-3.mp4" poster="image/yoga-poster-3.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <video src="video/yoga/yoga-4.mp4" poster="image/yoga-poster-4.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
+        <div class="yg__nav">
+          <button type="button" data-yg-prev aria-label="Vidéo précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span class="yg__dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
+          <button type="button" data-yg-next aria-label="Vidéo suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
       </div>
       <svg class="yg__badge" viewBox="0 0 132 132" aria-hidden="true">
         <defs><path id="yg-circle" d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs>
@@ -2444,6 +2465,32 @@
     c.querySelector('[data-next]').addEventListener('click', () => go(i + 1));
     go(0);
   });
+
+  (function () {
+    const t = document.querySelector('[data-yg-track]');
+    if (!t) return;
+    const vids = [...t.querySelectorAll('video')];
+    const dots = [...document.querySelectorAll('.yg__dots i')];
+    let cur = 0, timer;
+    function show(i) {
+      cur = i;
+      dots.forEach((d, k) => d.classList.toggle('on', k === i));
+      vids.forEach((v, k) => { if (k === i) v.play().catch(() => {}); else v.pause(); });
+    }
+    function go(i) {
+      i = (i + vids.length) % vids.length;
+      t.scrollTo({ left: i * t.clientWidth, behavior: 'smooth' });
+    }
+    document.querySelector('[data-yg-prev]').addEventListener('click', () => go(cur - 1));
+    document.querySelector('[data-yg-next]').addEventListener('click', () => go(cur + 1));
+    t.addEventListener('scroll', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const i = Math.round(t.scrollLeft / t.clientWidth);
+        if (i !== cur) show(i);
+      }, 80);
+    }, { passive: true });
+  })();
 
   document.querySelectorAll('[data-vcar]').forEach(c => {
     const track = c.querySelector('[data-track]');
